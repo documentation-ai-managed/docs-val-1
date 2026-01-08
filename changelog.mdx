@@ -1,0 +1,162 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Val, including new features and bug fixes.
+---
+
+## Recent Updates
+
+Stay informed about Val's evolution. You receive automatic notifications for major releases through your dashboard. Check the tags on each update to prioritize your workflow.
+
+<Callout kind="info">
+  Subscribe to the Val changelog RSS feed at `/changelog/rss.xml` to get updates directly in your feed reader.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added AI-powered search suggestions that understand natural language queries like "show me docs on authentication flows".
+- Introduced real-time collaboration with live cursors and conflict resolution for shared docs.
+- New embeddable components for charts and diagrams directly from your Val pages.
+
+## Improvements
+
+- Enhanced performance with lazy loading for large documentation sites, reducing initial load time by `>40%`.
+- Updated editor with auto-save and version history previews.
+
+## Bug Fixes
+
+- Fixed markdown rendering issues with nested lists and tables.
+- Resolved mobile responsiveness for code blocks.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Dark mode toggle with automatic system preference detection.
+- Custom domains support for your Val documentation sites.
+- Integrated analytics dashboard to track page views and popular sections.
+
+## Bug Fixes
+
+- Patched security vulnerability in public page sharing (CVE-2024-XXXX).
+- Fixed export to PDF with proper image handling.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy `{legacyConfig}` option in favor of `config.v2`. Update your `val.config.js` files:
+
+````javascript
+// Old (deprecated)
+export default {
+  legacyConfig: true
+}
+
+// New
+export default {
+  config: {
+    version: 'v2',
+    features: { modern: true }
+  }
+}
+````
+
+## New Features
+
+- Core MDX component library with 15+ components like `<Steps>`, `<Tabs>`, and `<Update>`.
+- Full-text search across all your docs with highlighting.
+
+## Initial Setup
+
+- Basic page creation and organization tools.
+
+</Update>
+
+## Upcoming Features
+
+Discover what's next for Val. These roadmap items prioritize user-requested enhancements.
+
+<Columns cols={3}>
+  <Card title="Version 1.4.0" icon="zap" href="/changelog#v1-4-roadmap">
+    AI-assisted doc generation and auto-summaries.
+  </Card>
+  <Card title="Version 1.5.0" icon="shield" href="/changelog#v1-5-roadmap">
+    Enterprise SSO and advanced permissions.
+  </Card>
+  <Card title="Version 2.0.0" icon="rocket" href="/changelog#v2-0-roadmap">
+    Full GitHub integration for version control.
+  </Card>
+</Columns>
+
+## How to Upgrade
+
+Follow these steps to ensure a smooth update to the latest Val version.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+    Export your current configuration:
+
+````bash
+val export --site my-docs --format json > backup.json
+````
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install -g @val/cli@latest
+````
+````bash
+yarn global add @val/cli@latest
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Deploy Changes" icon="upload">
+
+    Run the upgrade command:
+
+````bash
+val deploy --version latest
+````
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, test your site in staging mode with `val preview --staging`. For help, visit the [troubleshooting guide](/troubleshooting).
+</Callout>
+
+## Roadmap Timeline
+
+```mermaid
+graph TD
+    A[1.3.0<br/>Oct 2024] --> B[1.4.0<br/>Nov 2024]
+    B --> C[1.5.0<br/>Dec 2024]
+    C --> D[2.0.0<br/>Q1 2025]
+    style A fill:#3B82F6
+```
+
+<Expandable title="Detailed Release Notes" default-open="false">
+
+For v1.3.0, the AI search uses embeddings from OpenAI models. Configure it via:
+
+```javascript
+// val.config.js
+module.exports = {
+  search: {
+    provider: 'openai',
+    apiKey: 'YOUR_OPENAI_KEY'
+  }
+}
+```
+
+</Expandable>

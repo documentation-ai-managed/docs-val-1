@@ -1,0 +1,160 @@
+---
+title: Authentication and Permissions in Val
+description: Learn how to secure your documentation with user authentication, roles, and access controls.
+---
+
+## Overview
+
+Val provides robust authentication and permission systems to secure your documentation projects. You authenticate using email/password, API keys, or SSO integrations. Once logged in, assign roles like Admin, Editor, or Viewer to control access. Follow these guides to set up secure access for your team.
+
+<Callout kind="info">
+  All API requests to `https://api.example.com` require authentication. Start with generating an API key from your dashboard at `https://dashboard.example.com`.
+</Callout>
+
+## Authentication Methods
+
+Choose from multiple authentication methods based on your needs.
+
+<Tabs>
+  <Tab title="Email/Password" icon="mail">
+
+    Use your Val account credentials for interactive sessions.
+
+    <CodeGroup tabs="JavaScript,cURL">
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'user@example.com',
+          password: 'your-password-here'
+        })
+      });
+      const data = await response.json();
+      console.log(data.access_token);
+      ```
+      ```bash
+      curl -X POST https://api.example.com/v1/auth/login \
+        -H "Content-Type: application/json" \
+        -d '{"email": "user@example.com", "password": "your-password-here"}'
+      ```
+    </CodeGroup>
+
+  </Tab>
+  <Tab title="API Keys" icon="key">
+
+    API keys provide token-based access for scripts and integrations.
+
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer token format: `Bearer YOUR_API_KEY`.
+    </ParamField>
+
+    <ParamField header="X-API-Key" param-type="string" required="false">
+      Alternative key header for legacy clients.
+    </ParamField>
+
+  </Tab>
+  <Tab title="SSO (OAuth)" icon="shield">
+
+    Configure single sign-on with providers like Google or GitHub.
+
+    Visit `https://dashboard.example.com/sso` to enable.
+
+  </Tab>
+</Tabs>
+
+## Role-Based Permissions
+
+Val uses role-based access control (RBAC) with predefined roles.
+
+<Columns cols={3}>
+  <Card title="Admin" icon="shield" href="#admin-role">
+    Full access: Manage users, projects, and billing.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#editor-role">
+    Edit documents, invite members, and manage permissions.
+  </Card>
+  <Card title="Viewer" icon="eye" href="#viewer-role">
+    Read-only access to documentation.
+  </Card>
+</Columns>
+
+## Invite Team Members
+
+Follow these steps to add collaborators securely.
+
+<Steps>
+  <Step title="Navigate to Team Settings" icon="settings">
+    Go to `https://dashboard.example.com/team` and click "Invite Member".
+  </Step>
+  <Step title="Enter Details" icon="user-plus">
+    Provide the email and select role (Admin, Editor, or Viewer).
+  </Step>
+  <Step title="Send Invitation" icon="send">
+    The invitee receives an email. They accept to join your workspace.
+  </Step>
+</Steps>
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/users/invite', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      email: 'newuser@example.com',
+      role: 'editor'
+    })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/users/invite \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"email": "newuser@example.com", "role": "editor"}'
+  ```
+</Request>
+
+<Response tabs="200,400">
+  ```json
+  {
+    "success": true,
+    "message": "Invitation sent to newuser@example.com"
+  }
+  ```
+
+  ```json
+  {
+    "error": "Invalid role specified"
+  }
+  ```
+</Response>
+
+## Security Best Practices
+
+<Callout kind="alert">
+  Never expose `YOUR_API_KEY` in client-side code or public repositories. Rotate keys regularly from the dashboard.
+</Callout>
+
+<Expandable title="Advanced Permissions" default-open="false">
+
+  Customize permissions beyond roles using granular controls.
+
+  ```javascript
+  // Example: Project-specific access
+  const permissions = {
+    read: true,
+    write: false,
+    admin: false
+  };
+  ```
+
+  Use webhooks at `https://your-webhook-url.com/webhook` for audit logs.
+
+</Expandable>
+
+<Callout kind="tip">
+  Review access monthly. Link to [Introduction](/introduction) for project setup or [Quickstart](/quickstart) for initial configuration.
+</Callout>

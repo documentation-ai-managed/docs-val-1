@@ -1,0 +1,117 @@
+---
+title: Core Concepts in Val
+description: Understand the fundamental building blocks of Val to effectively structure your documentation.
+---
+
+## Overview
+
+Val provides a flexible platform for managing documentation. You organize content into spaces, hierarchies, and versions while enabling seamless collaboration. Master these core concepts to build scalable documentation projects.
+
+## Key Concepts
+
+Use these foundational elements to structure your Val projects effectively.
+
+<Columns cols={2}>
+  <Card title="Documentation Spaces" icon="layout" href="#documentation-spaces">
+    Group related docs into isolated spaces for better organization.
+  </Card>
+  <Card title="Project Hierarchies" icon="folder" href="#project-hierarchies">
+    Nest folders to create intuitive navigation trees.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes with Git integration for reliable releases.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Enable team workflows with reviews and permissions.
+  </Card>
+</Columns>
+
+## Documentation Spaces and Organization
+
+Documentation spaces act as top-level containers. You create a space for each major project or product, such as `api-docs` or `user-guides`. Each space maintains independent settings, themes, and access controls.
+
+<Callout kind="tip">
+  Start with one space per audience to simplify navigation.
+</Callout>
+
+<Tabs>
+  <Tab title="Public Space" icon="globe">
+    Ideal for customer-facing docs. Enable search and analytics.
+  </Tab>
+  <Tab title="Internal Space" icon="shield">
+    Restrict to team members. Include sensitive implementation details.
+  </Tab>
+</Tabs>
+
+## Project Hierarchies and Folders
+
+Build logical structures using folders. You nest pages within folders to mirror your product's architecture, like `introduction/`, `api/`, and `guides/`.
+
+```mermaid
+graph TD
+    A[Space Root] --> B[Introduction]
+    A --> C[API Reference]
+    C --> D[Endpoints]
+    C --> E[Authentication]
+    A --> F[Guides]
+    F --> G[Quickstart]
+```
+
+This hierarchy improves discoverability. Limit nesting to three levels to avoid complexity.
+
+<Expandable title="Advanced Folder Tips" default-open="false">
+  Use folder metadata for custom sidebar ordering:
+
+````yaml
+folder:
+  order: 1
+  icon: book-open
+````
+
+</Expandable>
+
+## Version Control for Docs
+
+Val integrates with Git for version control. You connect your repository, and Val syncs changes automatically. Publish versions like `v1.0` or `@latest` without disrupting the main docs.
+
+<CodeGroup tabs="GitHub,GitLab">
+````bash
+# GitHub setup
+git remote add origin https://github.com/your-org/val-docs.git
+git push -u origin main
+````
+````bash
+# GitLab setup
+git remote add origin https://gitlab.com/your-group/val-docs.git
+git push -u origin main
+````
+</CodeGroup>
+
+<Steps>
+  <Step title="Connect Repo" icon="git-branch">
+    Link your Git repo in Val dashboard settings.
+  </Step>
+  <Step title="Branch Mapping" icon="git-commit">
+    Map branches to versions, e.g., `main` to `@latest`.
+  </Step>
+  <Step title="Automate Sync" icon="refresh-cw">
+    Enable webhooks for real-time updates.
+  </Step>
+</Steps>
+
+## Collaboration Workflows
+
+Teams collaborate through permissions and reviews. Assign roles like Editor or Viewer. Use pull requests for changes, ensuring quality before publishing.
+
+| Role       | Permissions                  | Use Case                  |
+|------------|------------------------------|---------------------------|
+| Owner     | Full access, delete spaces  | Project leads            |
+| Editor    | Edit, publish pages         | Content writers          |
+| Reviewer  | Approve PRs, comment        | Tech reviewers           |
+| Viewer    | Read-only access            | Stakeholders             |
+
+<Callout kind="info">
+  Enable notifications for mentions and PRs to streamline reviews.
+</Callout>
+
+Master these concepts to scale your documentation efficiently. Explore [quickstart](/quickstart) for hands-on setup.

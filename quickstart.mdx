@@ -1,0 +1,124 @@
+---
+title: Getting Started with Val
+description: Set up your Val account and create your first documentation project in just a few minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+<Callout kind="info">
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: A GitHub account for importing repositories
+</Callout>
+
+No software installation required—Val runs entirely in your browser.
+
+## Sign Up and Log In
+
+Follow these steps to create your Val account and access the dashboard.
+
+<Steps>
+  <Step title="Visit Val Dashboard" icon="globe">
+    Open your browser and navigate to `https://app.val.com`.
+  </Step>
+  <Step title="Create Account" icon="user-plus">
+    Click **Sign Up** and enter your email address. Val sends a verification link.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox and click the verification link. Set a secure password when prompted.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard, enter your email and password, then click **Log In**.
+  </Step>
+</Steps>
+
+You now see the Val dashboard with options to create or import projects.
+
+## Create a New Documentation Space
+
+A documentation space organizes your project's docs. Create one in seconds.
+
+<Steps>
+  <Step title="Click New Space" icon="plus">
+    From the dashboard, select **New Documentation Space**.
+  </Step>
+  <Step title="Name Your Space" icon="edit-3">
+    Enter a name like `My Project Docs` and add an optional description.
+  </Step>
+  <Step title="Choose Template" icon="file-text">
+    Select **Blank Space** for a clean start or pick a template (e.g., API Docs).
+  </Step>
+  <Step title="Create and Enter" icon="check-circle">
+    Click **Create**. Val opens your new space with a welcome page.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Spaces support unlimited pages, version history, and team collaboration.
+</Callout>
+
+## Import Existing Project Files
+
+Bring in your Markdown, MDX, or Git repos effortlessly. Choose your preferred method.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="upload">
+    In your space, drag files or folders directly into the file browser. Val auto-detects Markdown and converts to editable pages.
+  </Tab>
+  <Tab title="GitHub Repo" icon="github">
+    Click **Import > GitHub**, authorize Val, then select a repo. Val clones and structures your docs automatically.
+
+    Supports private repos with OAuth.
+  </Tab>
+  <Tab title="CLI (Advanced)" icon="terminal">
+    Install the Val CLI globally:
+
+````bash
+npm install -g @val/cli
+````
+
+    Authenticate and import:
+
+````bash
+val login
+val import https://github.com/yourusername/my-docs.git --space "My Project Docs"
+````
+
+    The CLI syncs changes bidirectionally.
+  </Tab>
+</Tabs>
+
+## Explore the Interface
+
+Key areas help you navigate and edit efficiently.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="sidebar" href="#">
+    Manage pages, spaces, and settings. Search across all content.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#">
+    Live preview with MDX support. Drag components like `<Callout>` directly.
+  </Card>
+  <Card title="Publish" icon="globe" href="#">
+    One-click deploy to a custom domain. Preview changes live.
+  </Card>
+</Columns>
+
+## Next Steps
+
+Customize your space and invite collaborators.
+
+<Callout kind="success">
+  Congratulations! You've set up Val. Publish your first page to share with your team.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Edit Pages" icon="file-text" href="#">
+    Learn advanced editing with components and themes.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#">
+    Add members and set permissions for shared spaces.
+  </Card>
+</Columns>

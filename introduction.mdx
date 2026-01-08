@@ -1,0 +1,120 @@
+---
+title: Welcome to Val
+description: Discover Val, your default documentation space for organizing and managing all your project documentation with ease.
+---
+
+## Overview
+
+Val provides your default documentation space to organize and manage project documentation effortlessly. You create structured docs, collaborate with teams, and customize branding using your primary color `{ #3B82F6 }`. Focus on content while Val handles hosting, versioning, and search.
+
+## Key Features
+
+Val simplifies documentation with powerful tools tailored for developers and teams.
+
+<Columns cols={3}>
+  <Card title="Markdown Editor" icon="edit-3" href="#markdown-example">
+    Write and preview Markdown docs in real-time with syntax highlighting and live previews.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-control">
+    Track changes, revert updates, and collaborate with full Git-like version control.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="#branding">
+    Apply your brand color `{ #3B82F6 }` and custom themes to match your project's identity.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Customize your space with the primary blue `{ #3B82F6 }` for headers, buttons, and accents to maintain brand consistency.
+</Callout>
+
+## Quick Start
+
+Get your first documentation space running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit `https://dashboard.example.com` and sign up with your email.
+
+    ```bash
+    # Optional: Use CLI for quick setup
+    npm install -g @val/cli
+    val login
+    ```
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Space" and name it "My Project Docs".
+
+    Select Markdown as the default editor.
+  </Step>
+  <Step title="Add First Doc" icon="file-text">
+    Create `introduction.mdx` and start writing.
+
+````mdx
+# My Project
+
+Welcome to the docs.
+````
+
+  </Step>
+  <Step title="Publish" icon="globe">
+    Hit publish to make docs live at `https://docs.example.com/my-project`.
+  </Step>
+</Steps>
+
+## Markdown Example
+
+Embed interactive code examples across languages.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch your Val docs
+  const response = await fetch('https://api.example.com/docs/introduction');
+  const docs = await response.json();
+  console.log(docs.title); // "Welcome to Val"
+  ```
+  ```python
+  # Fetch your Val docs
+  import requests
+  response = requests.get('https://api.example.com/docs/introduction')
+  docs = response.json()
+  print(docs['title'])  # "Welcome to Val"
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+Maintain consistency with these basics:
+
+- **Primary Color:** `{ #3B82F6 }` (use for CTAs, links, headers)
+- **Secondary:** `{ #1E40AF }` (darker shades for depth)
+- **Typography:** System fonts for speed
+
+<Image
+  src="https://via.placeholder.com/800x300/3B82F6/FFFFFF?text=Val+Brand+Preview"
+  alt="Val brand color preview showing `{ #3B82F6 }` in use"
+  width="800"
+  height="300"
+/>
+
+## Next Steps
+
+Dive deeper with these guides.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up advanced features and integrations.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and OAuth.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize layouts and behaviors.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with latest releases.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Ready to build? Head to the [Quickstart](/quickstart) guide next.
+</Callout>
